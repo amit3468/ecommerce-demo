@@ -13,6 +13,31 @@
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .daraz-orange { background-color: #f85606; }
         .text-daraz { color: #f85606; }
+        
+        /* Toast Notification Style */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 30px;
+            padding: 12px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 80px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 90px;
+        }
     </style>
 </head>
 <body class="max-w-md mx-auto bg-white shadow-2xl min-h-screen relative">
@@ -22,8 +47,10 @@
         <div class="flex items-center justify-between mb-3">
             <h1 class="text-xl font-black italic tracking-tighter">ShopNepal.</h1>
             <div class="flex gap-4 text-lg">
-                <i class="fa-solid fa-bell"></i>
-                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-solid fa-bell cursor-pointer" onclick="showToast('No new notifications')"></i>
+                <i class="fa-solid fa-cart-shopping cursor-pointer relative" onclick="showToast('Your cart is empty')">
+                    <span class="absolute -top-2 -right-2 bg-white text-daraz text-[10px] font-bold px-1.5 rounded-full" id="top-cart-count">0</span>
+                </i>
             </div>
         </div>
         <!-- Search Bar -->
@@ -35,23 +62,23 @@
 
     <!-- Categories Row -->
     <div class="flex overflow-x-auto hide-scrollbar gap-4 p-4 bg-white border-b border-gray-100">
-        <div class="flex flex-col items-center min-w-[60px]">
+        <div class="flex flex-col items-center min-w-[60px] cursor-pointer" onclick="showToast('Opening Phones Category')">
             <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-500 text-xl mb-1"><i class="fa-solid fa-mobile-screen"></i></div>
             <span class="text-[10px] text-gray-600 font-semibold">Phones</span>
         </div>
-        <div class="flex flex-col items-center min-w-[60px]">
+        <div class="flex flex-col items-center min-w-[60px] cursor-pointer" onclick="showToast('Opening Fashion Category')">
             <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-pink-500 text-xl mb-1"><i class="fa-solid fa-shirt"></i></div>
             <span class="text-[10px] text-gray-600 font-semibold">Fashion</span>
         </div>
-        <div class="flex flex-col items-center min-w-[60px]">
+        <div class="flex flex-col items-center min-w-[60px] cursor-pointer" onclick="showToast('Opening Audio Category')">
             <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-500 text-xl mb-1"><i class="fa-solid fa-headphones"></i></div>
             <span class="text-[10px] text-gray-600 font-semibold">Audio</span>
         </div>
-        <div class="flex flex-col items-center min-w-[60px]">
+        <div class="flex flex-col items-center min-w-[60px] cursor-pointer" onclick="showToast('Opening Gaming Category')">
             <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-500 text-xl mb-1"><i class="fa-solid fa-gamepad"></i></div>
             <span class="text-[10px] text-gray-600 font-semibold">Gaming</span>
         </div>
-        <div class="flex flex-col items-center min-w-[60px]">
+        <div class="flex flex-col items-center min-w-[60px] cursor-pointer" onclick="showToast('Opening Home Category')">
             <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-500 text-xl mb-1"><i class="fa-solid fa-house"></i></div>
             <span class="text-[10px] text-gray-600 font-semibold">Home</span>
         </div>
@@ -59,12 +86,12 @@
 
     <!-- Hero Banner -->
     <div class="p-3">
-        <div class="rounded-xl overflow-hidden relative shadow-sm">
+        <div class="rounded-xl overflow-hidden relative shadow-sm cursor-pointer" onclick="showToast('Mega Sale Page Opening...')">
             <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=800&auto=format&fit=crop" class="w-full h-40 object-cover" alt="Promo">
             <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex flex-col justify-center p-4">
                 <span class="text-xs text-orange-300 font-bold uppercase tracking-wider mb-1">Mega Sale</span>
                 <h2 class="text-white font-black text-xl leading-tight">Up to 50% Off<br>Tech Gadgets</h2>
-                <button class="bg-white text-black text-xs font-bold px-3 py-1 rounded-full w-max mt-2">Shop Now</button>
+                <button class="bg-white text-black text-xs font-bold px-3 py-1 rounded-full w-max mt-2 pointer-events-none">Shop Now</button>
             </div>
         </div>
     </div>
@@ -82,7 +109,7 @@
         </div>
         <div class="flex overflow-x-auto hide-scrollbar gap-3 pb-2">
             <!-- Product 1 -->
-            <div class="min-w-[120px] border border-gray-100 rounded-lg p-2 shadow-sm">
+            <div class="min-w-[120px] border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer" onclick="showToast('Viewing Wireless Headphones')">
                 <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=200&auto=format&fit=crop" class="w-full h-24 object-cover rounded-md mb-2">
                 <p class="text-xs text-gray-800 font-medium truncate">Wireless Headphones</p>
                 <p class="text-daraz font-bold text-sm mt-1">Rs. 2,500</p>
@@ -92,7 +119,7 @@
                 </div>
             </div>
             <!-- Product 2 -->
-            <div class="min-w-[120px] border border-gray-100 rounded-lg p-2 shadow-sm">
+            <div class="min-w-[120px] border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer" onclick="showToast('Viewing Smart Watch Pro')">
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=200&auto=format&fit=crop" class="w-full h-24 object-cover rounded-md mb-2">
                 <p class="text-xs text-gray-800 font-medium truncate">Smart Watch Pro</p>
                 <p class="text-daraz font-bold text-sm mt-1">Rs. 1,800</p>
@@ -102,7 +129,7 @@
                 </div>
             </div>
             <!-- Product 3 -->
-            <div class="min-w-[120px] border border-gray-100 rounded-lg p-2 shadow-sm">
+            <div class="min-w-[120px] border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer" onclick="showToast('Viewing Nike Air Max')">
                 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=200&auto=format&fit=crop" class="w-full h-24 object-cover rounded-md mb-2">
                 <p class="text-xs text-gray-800 font-medium truncate">Nike Air Max</p>
                 <p class="text-daraz font-bold text-sm mt-1">Rs. 4,000</p>
@@ -119,28 +146,28 @@
         <h2 class="text-gray-800 font-bold mb-3">Just For You</h2>
         <div class="grid grid-cols-2 gap-3">
             <!-- Grid Item 1 -->
-            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer" onclick="addToCart('Smart TV 32\"')">
+            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer active:scale-95 transition-transform" onclick="addToCart('Smart TV 32')">
                 <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=300&auto=format&fit=crop" class="w-full h-32 object-cover rounded-md mb-2">
                 <p class="text-xs text-gray-800 font-medium truncate">Smart TV 32"</p>
                 <p class="text-daraz font-bold text-sm mt-1">Rs. 18,000</p>
                 <p class="text-[10px] text-gray-400 mt-1">Kathmandu</p>
             </div>
             <!-- Grid Item 2 -->
-            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer" onclick="addToCart('Gaming Mouse')">
+            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer active:scale-95 transition-transform" onclick="addToCart('Gaming Mouse')">
                 <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?q=80&w=300&auto=format&fit=crop" class="w-full h-32 object-cover rounded-md mb-2">
                 <p class="text-xs text-gray-800 font-medium truncate">Gaming Mouse RGB</p>
                 <p class="text-daraz font-bold text-sm mt-1">Rs. 1,200</p>
                 <p class="text-[10px] text-gray-400 mt-1">Pokhara</p>
             </div>
             <!-- Grid Item 3 -->
-            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer" onclick="addToCart('Denim Jacket')">
+            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer active:scale-95 transition-transform" onclick="addToCart('Denim Jacket')">
                 <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=300&auto=format&fit=crop" class="w-full h-32 object-cover rounded-md mb-2">
                 <p class="text-xs text-gray-800 font-medium truncate">Denim Jacket</p>
                 <p class="text-daraz font-bold text-sm mt-1">Rs. 2,200</p>
                 <p class="text-[10px] text-gray-400 mt-1">Lalitpur</p>
             </div>
             <!-- Grid Item 4 -->
-            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer" onclick="addToCart('Coffee Maker')">
+            <div class="bg-white border border-gray-100 rounded-lg p-2 shadow-sm cursor-pointer active:scale-95 transition-transform" onclick="addToCart('Coffee Maker')">
                 <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=300&auto=format&fit=crop" class="w-full h-32 object-cover rounded-md mb-2">
                 <p class="text-xs text-gray-800 font-medium truncate">Coffee Maker</p>
                 <p class="text-daraz font-bold text-sm mt-1">Rs. 3,500</p>
@@ -151,35 +178,46 @@
 
     <!-- Bottom Navigation Bar (App Style) -->
     <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 flex justify-around items-center py-2 z-50">
-        <div class="flex flex-col items-center text-daraz">
+        <div class="flex flex-col items-center text-daraz cursor-pointer" onclick="showToast('You are on Home')">
             <i class="fa-solid fa-house text-lg"></i>
             <span class="text-[10px] font-bold mt-1">Home</span>
         </div>
-        <div class="flex flex-col items-center text-gray-400">
+        <div class="flex flex-col items-center text-gray-400 cursor-pointer" onclick="showToast('Categories coming soon')">
             <i class="fa-solid fa-list text-lg"></i>
             <span class="text-[10px] font-bold mt-1">Categories</span>
         </div>
-        <div class="flex flex-col items-center text-gray-400 relative">
+        <div class="flex flex-col items-center text-gray-400 relative cursor-pointer" onclick="showToast('Opening Cart')">
             <i class="fa-solid fa-cart-shopping text-lg"></i>
             <span class="absolute -top-1 -right-2 bg-red-500 text-white text-[9px] font-bold px-1.5 rounded-full" id="cart-count">0</span>
             <span class="text-[10px] font-bold mt-1">Cart</span>
         </div>
-        <div class="flex flex-col items-center text-gray-400">
+        <div class="flex flex-col items-center text-gray-400 cursor-pointer" onclick="showToast('Login to view account')">
             <i class="fa-solid fa-user text-lg"></i>
             <span class="text-[10px] font-bold mt-1">Account</span>
         </div>
     </nav>
 
-    <!-- Simple JS to simulate cart interaction -->
+    <!-- Toast Notification Element -->
+    <div id="toast">Sample Toast</div>
+
+    <!-- JavaScript for Interactions -->
     <script>
         let cart = 0;
+
+        // Function to show the popup message
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.className = 'show';
+            setTimeout(function(){ toast.className = toast.className.replace('show', ''); }, 2500);
+        }
+
+        // Function to add items to cart
         function addToCart(item) {
             cart++;
             document.getElementById('cart-count').innerText = cart;
-            // Add a little bounce effect
-            const countEl = document.getElementById('cart-count');
-            countEl.style.transform = 'scale(1.5)';
-            setTimeout(() => countEl.style.transform = 'scale(1)', 200);
+            document.getElementById('top-cart-count').innerText = cart;
+            showToast(item + ' added to cart!');
         }
     </script>
 </body>
